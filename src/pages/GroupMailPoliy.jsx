@@ -190,8 +190,55 @@ const GroupMailPolicyPage = ({ navigateTo, goBack }) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const renderPost = (posts) => {
+    const { tone, label, detail = posts } = postAccess(posts);
+    return (
+      <>
+        <span className={`inline-block text-[12px] font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap ${POST_TONES[tone].badge}`}>
+          {label}
+        </span>
+        {detail && detail !== label && (
+          <span className="block text-[12.5px] mt-1 leading-snug">{detail}</span>
+        )}
+      </>
+    );
+  };
+
   const renderTable = (rows, memberColumnLabel) => (
-    <div className="border border-[#E4DCD3] rounded-md bg-white -mx-4 px-0 overflow-x-auto md:mx-0 md:overflow-visible">
+    <>
+    {/* Phones and narrow windows: one card per list, so every column is visible without sideways scrolling */}
+    <ul className="md:hidden space-y-3 list-none m-0 p-0">
+      {rows.length === 0 ? (
+        <li className="border border-[#E4DCD3] rounded-md bg-white p-6 text-center text-[#6B5F59] text-[14px]">
+          No matching lists found.
+        </li>
+      ) : (
+        rows.map((item, index) => (
+          <li key={item.email} className="border border-[#E4DCD3] rounded-md bg-white p-4">
+            <div className="flex items-start gap-2">
+              <span className="text-[12px] text-[#6B5F59] pt-1 w-5 flex-shrink-0">{index + 1}</span>
+              <code className="text-[13px] text-[#6E1423] bg-[#F7EDE9] px-2 py-0.5 rounded break-all">{item.email}</code>
+            </div>
+            <dl className="mt-3 space-y-2.5 text-[13.5px] pl-7">
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#6B5F59]">{memberColumnLabel}</dt>
+                <dd className="text-[#241D1B] mt-0.5">{item.members}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#6B5F59]">Who Can Receive</dt>
+                <dd className="text-[#6B5F59] mt-0.5">{item.receives}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#6B5F59]">Who Can Post</dt>
+                <dd className="text-[#6B5F59] mt-1">{renderPost(item.posts)}</dd>
+              </div>
+            </dl>
+          </li>
+        ))
+      )}
+    </ul>
+
+    <div className="hidden md:block border border-[#E4DCD3] rounded-md bg-white">
       <table className="w-full min-w-[720px] text-left border-collapse">
         <thead className="md:sticky md:top-[49px] z-20 bg-[#F1EAE1] shadow-[0_1px_0_0_#CDC0B3]">
           <tr className="bg-[#F1EAE1] border-b border-[#CDC0B3]">
@@ -223,27 +270,14 @@ const GroupMailPolicyPage = ({ navigateTo, goBack }) => {
                 </td>
                 <td className="p-3 align-top max-w-[280px]">{item.members}</td>
                 <td className="p-3 align-top text-[#6B5F59] max-w-[220px]">{item.receives}</td>
-                <td className="p-3 align-top text-[#6B5F59] max-w-[260px]">
-                  {(() => {
-                    const { tone, label, detail = item.posts } = postAccess(item.posts);
-                    return (
-                      <>
-                        <span className={`inline-block text-[12px] font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap ${POST_TONES[tone].badge}`}>
-                          {label}
-                        </span>
-                        {detail && detail !== label && (
-                          <span className="block text-[12.5px] mt-1 leading-snug">{detail}</span>
-                        )}
-                      </>
-                    );
-                  })()}
-                </td>
+                <td className="p-3 align-top text-[#6B5F59] max-w-[260px]">{renderPost(item.posts)}</td>
               </tr>
             ))
           )}
         </tbody>
       </table>
     </div>
+    </>
   );
 
   return (
