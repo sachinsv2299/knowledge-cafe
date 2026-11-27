@@ -118,10 +118,10 @@ const DIRECTORY_VISIBLE_GROUPS = [
   "Faculty@dept", "Seminar@dept", "FT (Faculty Tower)", "Staff", "HoS", "ST (Staff Tower)",
 ];
 
-// Who-can-post badges: violet = restricted, teal = members of that group, green = anyone at IITH
+// Who-can-post badges: yellow = restricted, violet = members of that group, green = anyone at IITH
 const POST_TONES = {
-  restricted: { badge: "bg-violet-50 text-violet-800 ring-1 ring-violet-200", dot: "bg-violet-500", label: "Restricted posting" },
-  members: { badge: "bg-teal-50 text-teal-800 ring-1 ring-teal-200", dot: "bg-teal-500", label: "Members of that group" },
+  restricted: { badge: "bg-yellow-50 text-yellow-800 ring-1 ring-yellow-300", dot: "bg-yellow-400", label: "Restricted posting" },
+  members: { badge: "bg-violet-50 text-violet-800 ring-1 ring-violet-200", dot: "bg-violet-500", label: "Members of that group" },
   open: { badge: "bg-green-50 text-green-800 ring-1 ring-green-200", dot: "bg-green-500", label: "Anyone at IITH" },
 };
 
